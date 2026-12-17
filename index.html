@@ -273,7 +273,7 @@ document.getElementById('phases').innerHTML=P.map((p,i)=>`<div class="ph${i===P.
 const links=[...document.querySelectorAll('nav.bar a')];
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))},{rootMargin:'-30% 0px -60% 0px'});
 document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const rvo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target)}},{threshold:0.15});const tlx=document.querySelector('.tl');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const rvo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target)}},{threshold:0,rootMargin:'0px 0px -8% 0px'});const tlx=document.querySelector('.tl');
 document.querySelectorAll('main .sec').forEach(el=>{el.classList.add('rv');rvo.observe(el)});
 tlx.classList.add('rv');
 let moved=false,vis=false;const go=()=>{if(moved&&vis&&!window.__atTop)tlx.classList.add('in')};window.__tlGo=go;
@@ -281,12 +281,19 @@ const mv=()=>{moved=true;go()};window.__tlReset=()=>{if(tlx.classList.contains('
 new IntersectionObserver(es=>{for(const e of es){vis=e.isIntersecting&&e.intersectionRatio>=0.3;if(!e.isIntersecting)tlx.classList.remove('in');go()}},{threshold:[0,0.3,0.6]}).observe(tlx);
 }
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-const TH=Array.from({length:101},(_,k)=>k/100);
-const track=(el,cb)=>{let mx=0.01;const o=new IntersectionObserver(es=>{for(const e of es){const b=e.boundingClientRect,r=e.intersectionRect,v=r.height;mx=Math.max(mx,v);const f=Math.min(1,v/mx);const leaving=e.isIntersecting&&r.top>b.top+1;let p=!e.isIntersecting?(b.top>0?0:1):(leaving?0.5+0.5*(1-f):0.5*f);cb(p)}},{threshold:TH});o.observe(el)};
 const hero=document.querySelector('.hero'),ph=document.querySelector('.ph-wrap'),tx=document.querySelector('.hero .hg>div:last-child'),st=document.querySelector('.strip');
-[ph,tx,st].forEach(x=>x.style.transition='transform .25s linear,opacity .25s linear');
-track(hero,p=>{const t=Math.max(0,(p-0.5)*2),h=hero.offsetHeight;window.__atTop=t<0.02;if(window.__atTop){window.__tlReset&&window.__tlReset()}else{window.__tlGo&&window.__tlGo()}ph.style.transform=`translateY(${t*h*0.45}px) scale(${1+t*0.08})`;const m=`translateY(${t*h*0.22}px)`;tx.style.transform=m;st.style.transform=m;const o=String(Math.max(0.1,1-t*1.1));tx.style.opacity=o;st.style.opacity=o;});
-
+const els=[ph,tx,st];els.forEach(x=>x.style.transition='transform .2s linear,opacity .2s linear');
+const narrow=matchMedia('(max-width:700px)');
+const apply=t=>{window.__atTop=t<0.02;if(window.__atTop){window.__tlReset&&window.__tlReset()}else{window.__tlGo&&window.__tlGo()}
+if(narrow.matches){els.forEach(x=>{x.style.transform='';x.style.opacity=''});return}
+const h=hero.offsetHeight;ph.style.transform=`translateY(${t*h*0.25}px) scale(${1+t*0.04})`;const m=`translateY(${t*h*0.1}px)`;tx.style.transform=m;st.style.transform=m;const o=String(1-Math.max(0,(t-0.45)/0.55)*0.85);tx.style.opacity=o;st.style.opacity=o};
+const scrolls=()=>document.documentElement.scrollHeight>innerHeight+4;
+let q=false;const upd=()=>{q=false;const b=hero.getBoundingClientRect();apply(Math.min(1,Math.max(0,-b.top/b.height)))};
+const req=()=>{if(!q){q=true;requestAnimationFrame(upd)}};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);narrow.addEventListener('change',req);
+const TH=Array.from({length:101},(_,k)=>k/100);let mx=0.01;
+new IntersectionObserver(es=>{if(scrolls()){req();return}for(const e of es){const b=e.boundingClientRect,r=e.intersectionRect,v=r.height;mx=Math.max(mx,v);const f=Math.min(1,v/mx);const leaving=e.isIntersecting&&r.top>b.top+1;const p=!e.isIntersecting?(b.top>0?0:1):(leaving?0.5+0.5*(1-f):0.5*f);apply(Math.max(0,(p-0.5)*2))}},{threshold:TH}).observe(hero);
+req();
 }
 }
 </script>
