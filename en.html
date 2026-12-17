@@ -209,9 +209,9 @@ details ul{margin:6px 0 4px;padding-left:1.1rem;color:var(--sub)}details li+li{m
 <h2>Technical skills</h2>
 <div class="sk">
 <div><h3>Artificial intelligence</h3><ul class="chips"><li class="k">Machine learning</li><li class="k">Neural networks</li><li class="k">Pattern recognition</li><li class="k">Sequence alignment</li><li class="k">Data mining</li></ul></div>
-<div><h3>Languages</h3><ul class="chips"><li class="k">Python</li><li class="k">TypeScript</li><li class="k">Java</li><li>C</li><li>COBOL (Micro Focus)</li></ul></div>
+<div><h3>Languages</h3><ul class="chips"><li class="k">Python</li><li class="k">TypeScript</li><li class="k">Java</li><li>C</li></ul></div>
 <div><h3>Web and data development</h3><ul class="chips"><li class="k">Node.js</li><li class="k">Express</li><li class="k">React</li><li class="k">Next.js</li><li class="k">Prisma ORM</li><li class="k">PostgreSQL</li><li class="k">REST APIs</li><li class="k">JWT</li></ul></div>
-<div><h3>Software engineering</h3><ul class="chips"><li>Multi-tier architecture</li><li>Mainframe</li><li>Middleware</li><li>Systems integration</li><li>Software quality</li></ul></div>
+<div><h3>Mainframe</h3><ul class="chips"><li class="k">COBOL</li><li class="k">JCL</li><li class="k">CICS</li><li class="k">DB2</li><li class="k">VSAM</li><li class="k">MVS</li><li class="k">TSO/ISPF</li><li>Easytrieve</li><li>File-AID</li><li>Abend-AID</li><li>Xpediter</li><li>Endevor</li><li>InterTest</li><li>SPUFI</li><li>QMF</li></ul></div><div><h3>Software engineering</h3><ul class="chips"><li>Multi-tier architecture</li><li>Systems integration</li><li>IBM MQSeries</li><li>MQSI</li><li>XML/XSL</li><li>Software quality</li></ul></div><div><h3>Banking and insurance systems</h3><ul class="chips"><li>Hogan</li><li>VisionPlus</li><li>CAPSIL</li><li>IMMS</li><li>Corona</li></ul></div>
 </div>
 </section>
 
@@ -220,7 +220,7 @@ details ul{margin:6px 0 4px;padding-left:1.1rem;color:var(--sub)}details li+li{m
 <style>
 .pd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:16px}
 .pc{background:var(--panel);border-radius:12px;padding:20px}
-.pi{margin:0 0 18px;color:var(--sub);max-width:70ch}
+.pi{margin:0 0 18px;color:var(--sub);max-width:none}
 .pc .tag{margin-bottom:12px}.pc h3{font-size:20px;line-height:1.25}
 .pc .pm{margin:4px 0 12px;font-size:14px;font-weight:600;color:var(--sub)}
 .pc p{margin:0 0 8px;color:var(--sub)}.pc p.cn{color:var(--ink)}
@@ -271,7 +271,7 @@ const P=[
 const A=1986,S=40;
 document.getElementById('phases').innerHTML=P.map((p,i)=>`<div class="ph${i===P.length-1?' now':''}" style="transition-delay:${i*220}ms"><div><b>${p[0]}</b><small>${p[1]} · ${p[2]}–${p[3]}</small></div><div class="track"><div class="seg" style="transition-delay:${i*220+180}ms;left:${(p[2]-A)/S*100}%;width:${(p[3]-p[2])/S*100}%;background:${p[4]}">${p[5]}</div></div></div>`).join('');
 const links=[...document.querySelectorAll('nav.bar a')];
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))},{rootMargin:'-30% 0px -60% 0px'});
+const setA=id=>links.forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));const secs=[...document.querySelectorAll('main section[id]')];const docScrolls=()=>document.documentElement.scrollHeight>innerHeight+4;let lock=null;links.forEach(a=>a.addEventListener('click',()=>{lock=a.hash.slice(1);setA(lock)}));['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,()=>{lock=null},{passive:true}));const navUpd=()=>{if(lock){setA(lock);return}const y=innerHeight*0.35;let cur=null;for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s.id}if(cur&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1].id;if(cur)setA(cur);else links.forEach(a=>a.removeAttribute('aria-current'))};let nq=false;addEventListener('scroll',()=>{if(!nq){nq=true;requestAnimationFrame(()=>{nq=false;navUpd()})}},{passive:true});addEventListener('resize',navUpd);const io=new IntersectionObserver(es=>{if(docScrolls()){navUpd();return}for(const e of es)if(e.isIntersecting)setA(e.target.id)},{rootMargin:'-30% 0px -60% 0px'});navUpd();
 document.querySelectorAll('main section[id]').forEach(s=>io.observe(s));
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const rvo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target)}},{threshold:0,rootMargin:'0px 0px -8% 0px'});const tlx=document.querySelector('.tl');
 document.querySelectorAll('main .sec').forEach(el=>{el.classList.add('rv');rvo.observe(el)});
