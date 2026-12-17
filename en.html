@@ -25,7 +25,7 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{.hero{background:#fff!important;color:#000!important}.hero .bio p,.strip dt{color:#333!important}.rv{opacity:1!important;transform:none!important}nav.bar{display:none}body{background:#fff;color:#000;font-size:11pt}section,.row{break-inside:avoid}}
-a[href^="mailto:"]{text-decoration:none}a[href^="mailto:"]:hover{text-decoration:underline;text-decoration-color:currentColor}</style>
+a[href^="mailto:"]{text-decoration:none}a[href^="mailto:"]:hover{text-decoration:underline;text-decoration-color:currentColor}.totop{position:fixed;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:20;width:44px;height:44px;border-radius:999px;border:1px solid #3a3531;background:#171513;color:#f2efea;display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s ease,transform .25s ease,background .2s,border-color .2s;box-shadow:0 4px 14px rgba(0,0,0,.25)}.totop.on{opacity:1;transform:none;pointer-events:auto}.totop:hover,.totop:focus-visible{background:#ff6b4f;border-color:#ff6b4f;color:#fff}.totop svg{width:18px;height:18px}@media print{.totop{display:none}}</style>
 </head>
 <body>
 
@@ -297,5 +297,5 @@ req();
 }
 }
 </script>
-</body>
+<button class="totop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script>{const b=document.querySelector('.totop'),h=document.querySelector('.hero');const f=()=>b.classList.toggle('on',scrollY>h.offsetHeight*0.8);addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});b.blur()})}</script></body>
 </html>
